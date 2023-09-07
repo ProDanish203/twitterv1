@@ -13,7 +13,7 @@ export const GET = async (request , {params}) => {
                 comments: true
             },
             orderBy:{ 
-                createdAt: "asc"
+                createdAt: "desc"
             }
         })
 
@@ -23,6 +23,6 @@ export const GET = async (request , {params}) => {
             return new Response(JSON.stringify(posts), {status: 201});
         }
     }catch(error){
-        return new Response(`Failed to fetch the resource: ${error. message}`, {status: 500});
+        return new Response(`Failed to fetch the resource: ${error.message}`, {status: 500});
     }
 }
